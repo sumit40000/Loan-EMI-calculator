@@ -1,16 +1,24 @@
-# React + Vite
+# Loan EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive Loan EMI Calculator built with **React (Vite)** and **Tailwind CSS** as part of the **Credit Samadhan** Front-End Internship assignment.
 
-Currently, two official plugins are available:
+## Features
+- **Real-time EMI Calculation**: Calculates Monthly EMI, Total Interest Payable, and Total Amount Payable instantly.
+- **Tenure Toggle**: Seamlessly switch loan tenure between **Years** and **Months**.
+- **Edge Case & Input Validation**: Handles `0%` interest loans (no-cost EMI) without `NaN` errors, restricts invalid/negative inputs, and avoids flashing errors while clearing fields.
+- **Indian Currency Formatting**: Uses `Intl.NumberFormat("en-IN")` to display amounts in proper ₹ notation.
+- **Modular Architecture**: Separates pure business logic (`src/utils/`) from UI components (`src/components/`).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- React (Vite)
+- Tailwind CSS (v4)
+- JavaScript (ES6+)
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Folder Structure
+```text
+src/
+├── components/
+│   └── EmiCalculator.jsx   # State, validation wiring, and responsive UI
+├── utils/
+│   └── emi.js              # EMI calculation, validation, and INR formatting
+└── App.jsx                 # Root layout component
